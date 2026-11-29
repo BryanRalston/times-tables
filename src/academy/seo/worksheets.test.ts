@@ -536,6 +536,15 @@ describe("printable worksheets", () => {
       expect(html).toContain(`<h1>${sheet.h1}</h1>`);
       expect(html).toContain("Answer key");
       expect(html).toContain(`href="../../#/play/${sheet.game}">Play free</a>`);
+      const printAt = html.indexOf("Print this");
+      const playItAt = html.indexOf(`href="../../#/play/${sheet.game}">Play it</a>`);
+      const nameAt = html.indexOf("Name _______________________");
+      expect(printAt, sheet.slug).toBeGreaterThan(0);
+      expect(playItAt, sheet.slug).toBeGreaterThan(0);
+      expect(nameAt, sheet.slug).toBeGreaterThan(0);
+      expect(printAt, sheet.slug).toBeLessThan(nameAt);
+      expect(playItAt, sheet.slug).toBeLessThan(nameAt);
+      expect(html).toContain('class="play cta-pair noprint"');
       expect(html).toContain(`<link rel="canonical" href="${canonicalUrl(`worksheets/${sheet.slug}`)}" />`);
       expect(html).toContain('property="og:title"');
       expect(html).toContain('property="og:description"');

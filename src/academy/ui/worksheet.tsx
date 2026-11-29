@@ -65,6 +65,14 @@ export function WorksheetPage({ game: gameId }: { game: string }) {
     <div className="ac-sheet-page">
       <header className="ac-sheet-bar ac-no-print">
         <a href={`${import.meta.env.BASE_URL || "/times-tables/academy/"}#/`}><span className="ac-back-arrow" aria-hidden="true">←</span> {show("Games")}</a>
+        <div className="ac-sheet-actions">
+          <button type="button" className="ac-go" onClick={() => window.print()}>
+            {t("Print this", "Imprimir esto", "Imprimir isto", "Imprimer", "打印", "इसे छापो", "اطبع هذا")}
+          </button>
+          <a className="ac-go" href={`${import.meta.env.BASE_URL || "/times-tables/academy/"}#/play/${gameId}`}>
+            {t("Play it", "Jugar", "Jogar", "Jouer", "去玩", "खेलो", "العب")}
+          </a>
+        </div>
         <div className="ac-sheet-controls">
           <label>
             {show("Level")}
@@ -91,9 +99,6 @@ export function WorksheetPage({ game: gameId }: { game: string }) {
           ) : null}
           <button type="button" onClick={() => setSeed(Date.now() % 1_000_000_000)}>
             {t("New problems", "Problemas nuevos")}
-          </button>
-          <button type="button" className="ac-go" onClick={() => window.print()}>
-            {show("Print")}
           </button>
         </div>
       </header>

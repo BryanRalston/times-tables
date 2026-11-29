@@ -1801,3 +1801,20 @@ describe("grade 6 keystone boss (mixed grade 6 review)", () => {
     expect(autoSpeakGrade("6")).toBe(false);
   });
 });
+
+describe("drop-off grade guardrails", () => {
+  it("keeps Fair Shares offered from Pre-K through grade 6", () => {
+    for (const grade of GRADES) {
+      expect(bandFor("share", grade)?.offer, grade).not.toBe("later");
+      expect(bandFor("share", grade)?.start, grade).toBeTruthy();
+    }
+    expect(bandFor("share", "1")?.start).toBe("pairs");
+    expect(bandFor("share", "4")?.start).toBe("left");
+    expect(bandFor("share", "5")?.start).toBe("longDiv");
+  });
+
+  it("does not auto-read Sharing questions", () => {
+    expect(autoSpeakGrade("1")).toBe(false);
+    expect(autoSpeakGrade("4")).toBe(false);
+  });
+});

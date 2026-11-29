@@ -199,3 +199,22 @@ describe("search landing pages", () => {
     expect(arabic).toContain("hello@squisheeacademy.com");
   });
 });
+
+describe("first-visit play button", () => {
+  it("puts a big Play button above the standards list and screenshot on every English game landing", () => {
+    const pages = landingPages().filter((page) => page.locale.id === "en" && page.kind === "game");
+    expect(pages.length).toBeGreaterThan(8);
+    for (const page of pages) {
+      const html = pageHtml(`${page.path}/index.html`);
+      const playAt = html.indexOf('class="play play-hero noprint"');
+      const standardsAt = html.indexOf('class="standards"');
+      const shotAt = html.indexOf('class="shot"');
+      expect(playAt, page.path).toBeGreaterThan(0);
+      if (standardsAt >= 0) expect(playAt, page.path).toBeLessThan(standardsAt);
+      expect(playAt, page.path).toBeLessThan(shotAt);
+      expect(html).toContain(`href="../#/play/${page.gameId}">Play free</a>`);
+      const lede = html.match(/<p class="lede">([^<]*)<\/p>/)?.[1] ?? "";
+      expect(lede, page.path).not.toMatch(/K\.CC|1\.OA|NBT\.B/);
+    }
+  });
+});
