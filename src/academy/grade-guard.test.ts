@@ -28,6 +28,8 @@ import { autoSpeakGrade, type Grade } from "./model";
 import { nextPlacement } from "./placement";
 import { blankChild } from "./storage";
 import { formatClockTime } from "@/lib/clock";
+import { WORKSHEETS } from "./seo/catalog";
+import { contentGrades, gradeSpan, sheetRangeLabel } from "./grade-range";
 import type { Board } from "./games/boards";
 import type { ChoiceQ } from "./games/types";
 import { graphAnswer } from "./games/graph-data";
@@ -1816,5 +1818,24 @@ describe("drop-off grade guardrails", () => {
   it("does not auto-read Sharing questions", () => {
     expect(autoSpeakGrade("1")).toBe(false);
     expect(autoSpeakGrade("4")).toBe(false);
+  });
+});
+
+describe("new printable worksheet types use the grade map", () => {
+  function expectSheet(slug: string, game: string, label: string, levels: readonly string[]) {
+    const sheet = WORKSHEETS.find((row) => row.slug === slug);
+    expect(sheet, slug).toBeTruthy();
+    expect(sheet!.game).toBe(game);
+    expect([...sheet!.levels]).toEqual([...levels]);
+    expect(sheetRangeLabel(gradeSpan(contentGrades(sheet!.game, sheet!.levels)))).toBe(label);
+    expect(sheet!.title).toContain(`(${label})`);
+  }
+
+  it("labels times tables facts grades 2–4, and money and clock faces from the map (grades 1–2)", () => {
+    // Grade 3 reviews the same money and telling-time levels first taught in grades 1–2,
+    // so the grade map labels those mixed sheets 1–2, not 1–3.
+    expectSheet("multiplication-facts", "times", "Grades 2–4", ["twos", "mix", "toTen", "factors"]);
+    expectSheet("coins-and-bills", "money", "Grades 1–2", ["count", "change", "dollars"]);
+    expectSheet("clock-faces", "time", "Grades 1–2", ["half", "quarter", "fives"]);
   });
 });

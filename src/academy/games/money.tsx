@@ -259,12 +259,12 @@ function sheetItem(rng: Rng, level: string): SheetItem {
   switch (safe) {
     case "name": {
       const kind = rng.pick(nameKinds());
-      return { prompt: t(`Name the coin marked ${COIN_CENTS[kind]}:`, `Nombra la moneda marcada ${COIN_CENTS[kind]}:`, `Diga a moeda marcada ${COIN_CENTS[kind]}:`, `Dis la pièce marquée ${COIN_CENTS[kind]} :`, `标着${COIN_CENTS[kind]}的硬币叫什么：`, `${COIN_CENTS[kind]} वाले सिक्के का नाम बताओ:`, `سمِّ القطعة التي عليها ${COIN_CENTS[kind]}:`), answer: COIN_NAME[kind] };
+      return { prompt: t(`Name the coin marked ${COIN_CENTS[kind]}:`, `Nombra la moneda marcada ${COIN_CENTS[kind]}:`, `Diga a moeda marcada ${COIN_CENTS[kind]}:`, `Dis la pièce marquée ${COIN_CENTS[kind]} :`, `标着${COIN_CENTS[kind]}的硬币叫什么：`, `${COIN_CENTS[kind]} वाले सिक्के का नाम बताओ:`, `سمِّ القطعة التي عليها ${COIN_CENTS[kind]}:`), answer: COIN_NAME[kind], pile: oneCoin(kind) };
     }
     case "count": {
       const coins = countPile(rng);
       const pile = describePile(coins);
-      return { prompt: t(`${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`), answer: formatCents(pileCents(coins)) };
+      return { prompt: t(`${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`, `${pile} =`), answer: formatCents(pileCents(coins)), pile: coins };
     }
     case "make": {
       const target = rng.pick(MAKE_TARGETS);
@@ -287,9 +287,17 @@ function sheetItem(rng: Rng, level: string): SheetItem {
       const cents = rng.pick([10, 25, 50, 75]);
       const word = dollars === 1 ? "dollar" : "dollars";
       const esWord = dollars === 1 ? "dólar" : "dólares";
+      const pile = emptyPile();
+      pile.dollar = dollars;
+      if (cents === 10) pile.dime = 1;
+      else if (cents === 25) pile.quarter = 1;
+      else if (cents === 50) pile.quarter = 2;
+      else if (cents === 75) pile.quarter = 3;
+      else pile.penny = cents;
       return {
         prompt: t(`${dollars} ${word} and ${cents}¢ =`, `${dollars} ${esWord} y ${cents}¢ =`, `${dollars} ${esWord} e ${cents}¢ =`, `${dollars} ${esWord} et ${cents}¢ =`, `${dollars} ${word}和${cents}¢ =`, `${dollars} ${word} और ${cents}¢ =`, `${dollars} ${coinWord("dollar", dollars)} و${cents}¢ =`),
         answer: formatCents(dollars * 100 + cents),
+        pile,
       };
     }
     case "spend": {
@@ -350,7 +358,10 @@ export function MoneySheet({ items }: { items: SheetItem[] }) {
   return (
     <ol className="ac-problems">
       {items.map((item, i) => (
-        <li key={`${item.prompt}-${i}`}>{item.prompt}</li>
+        <li key={`${item.prompt}-${i}`}>
+          {item.pile ? <CoinRow pile={item.pile} /> : null}
+          <p>{item.prompt}</p>
+        </li>
       ))}
     </ol>
   );

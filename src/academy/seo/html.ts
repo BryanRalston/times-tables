@@ -1,4 +1,4 @@
-import { WORKSHEETS, type StaticItem, type StaticSheet } from "./catalog";
+import { describeCoins, WORKSHEETS, type CoinCounts, type StaticItem, type StaticSheet } from "./catalog";
 import { SEO_LOCALES, STORY_SHELF_COPY, type SeoLocale } from "./copy";
 import { withVisitorCounter } from "./counter";
 import { landingPages, relativeHref, sheetIndexPages, sheetPages, storyShelfPages, withLocale, type SeoPage } from "./landings";
@@ -132,6 +132,50 @@ ol.problems li { margin: 14px 0; break-inside: avoid; }
 .blank { display: inline-block; min-width: 7em; border-bottom: 2px solid #3c2448; }
 .clock { width: 160px; height: 160px; display: block; }
 .clock text { font: 700 16px Nunito, sans-serif; fill: #3c2448; }
+.pile { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.pile svg { display: block; flex: 0 0 auto; }
+.pile .bill { width: 72px; height: 40px; }
+.pile .coin { height: 40px; width: auto; }
+.pile text { font: 700 12px Nunito, sans-serif; fill: #3c2448; }
+.pile .bill text { font-size: 16px; fill: #217a45; }
+.skill { margin: 0 0 6px; font-size: 16px; color: #e21870; font-family: Fredoka, Nunito, "Trebuchet MS", sans-serif; }
+ol.problems.has-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: item;
+}
+ol.problems.has-groups > li {
+  margin: 0;
+  break-inside: avoid;
+  counter-increment: item;
+}
+ol.problems.has-groups > li::before { content: counter(item) ". "; }
+ol.problems.has-groups > li p { display: inline; margin: 0; }
+ol.problems.has-groups > li.skill-head {
+  grid-column: 1 / -1;
+  counter-increment: none;
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: #e21870;
+  font-family: Fredoka, Nunito, "Trebuchet MS", sans-serif;
+}
+ol.problems.has-groups > li.skill-head:first-child { margin-top: 0; }
+ol.problems.has-groups > li.skill-head::before { content: none; }
+ol.problems.has-groups > li.wide { grid-column: 1 / -1; }
+ol.problems.has-groups > li:not(.wide):not(.skill-head) { white-space: nowrap; }
+ol.problems.has-groups .blank { min-width: 3.25em; }
+@media (min-width: 700px) {
+  ol.problems.has-groups { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  ol.problems.has-groups { gap: 8px 10px; }
+  ol.problems.has-groups .blank { min-width: 2.5em; }
+  ol.problems.has-groups > li.wide { font-size: 15px; }
+  ol.problems.has-groups > li.wide .blank { min-width: 1.8em; }
+}
 .key { margin-top: 28px; }
 .key ol { columns: 2; }
 .play { margin-top: 22px; }
@@ -200,11 +244,55 @@ html[dir="rtl"] .play a, html[dir="rtl"] .links a { margin: 6px 0 0 10px; }
 }
 .contact { background: #fff; border-radius: 22px; padding: 14px 16px; box-shadow: 0 4px 0 #f3d4e4; }
 @media print {
-  body { background: white; }
-  .noprint { display: none !important; }
-  .key { break-before: page; }
-  a { color: inherit; }
+  @page { size: letter; margin: 0.45in 0.5in; }
+  body { background: white !important; }
+  main { width: auto; max-width: none; margin: 0; padding: 0; }
+  .noprint,
+  .shot,
+  .langs,
+  nav.links,
+  .standards,
+  .note { display: none !important; }
+  a { color: inherit; text-decoration: none; }
   .promise p { box-shadow: none; background: white; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  h2 { font-size: 13px; margin: 8px 0 4px; }
+  .lede { font-size: 11px; margin: 0 0 6px; }
+  .name { margin: 4px 0 8px; font-size: 13px; }
+  ol.problems { padding-left: 2em; margin: 0; }
+  ol.problems li { margin: 5px 0; }
+  .skill, ol.problems.has-groups > li.skill-head { margin: 8px 0 0; font-size: 11px; }
+  ol.problems.has-groups { gap: 5px 14px; grid-template-columns: 1fr 1fr 1fr; }
+  ol.problems.has-groups > li.skill-head:first-child { margin-top: 0; }
+  .blank { min-width: 5em; }
+  .key { break-before: page; margin-top: 0; }
+  .key ol { columns: 3; font-size: 10px; margin: 0; column-gap: 16px; }
+  .key li { break-inside: avoid; }
+  .pile { margin: 0 0 1px; gap: 3px; }
+  .pile .bill { width: 48px; height: 26px; }
+  .pile .coin { height: 26px; }
+  ol.problems.has-piles { padding-left: 2em; }
+  ol.problems.has-piles li { margin: 4px 0; }
+  ol.problems.has-piles li p { margin: 0; }
+  /* Clock faces: 3-across so all clocks fit on page 1; the answer key is page 2. */
+  ol.problems.has-clocks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 10px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: item;
+  }
+  ol.problems.has-clocks li {
+    margin: 0;
+    text-align: center;
+    break-inside: avoid;
+    counter-increment: item;
+  }
+  ol.problems.has-clocks li p { margin: 2px 0 0; font-size: 11px; }
+  ol.problems.has-clocks li p::before { content: counter(item) ". "; }
+  ol.problems.has-clocks .clock { width: 1.35in; height: 1.35in; margin: 0 auto; }
+  ol.problems.has-clocks .clock text { font-size: 13px; }
 }
 `;
 
@@ -225,13 +313,46 @@ function clockSvg(hours: number, minutes: number): string {
   return `<svg class="clock" viewBox="0 0 200 200" role="img" aria-label="Analog clock"><circle cx="100" cy="100" r="92" fill="#fffdfb" stroke="#f7b7d2" stroke-width="8"/>${numerals}<line x1="100" y1="100" x2="${hour.x}" y2="${hour.y}" stroke="#3c2448" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${minute.x}" y2="${minute.y}" stroke="#ff4b93" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#3c2448"/></svg>`;
 }
 
+const COIN_LOOK: Record<Exclude<keyof CoinCounts, "dollar">, { r: number; fill: string; edge: string; mark: string; box: number }> = {
+  penny: { r: 18, fill: "#e39a6a", edge: "#a85b32", mark: "1", box: 40 },
+  nickel: { r: 22, fill: "#d7e0e8", edge: "#7e93a4", mark: "5", box: 48 },
+  dime: { r: 14, fill: "#f4f7fb", edge: "#8ea6b8", mark: "10", box: 36 },
+  quarter: { r: 26, fill: "#eef3f8", edge: "#6e8496", mark: "25", box: 56 },
+};
+
+function pileHtml(pile: CoinCounts): string {
+  const faces: string[] = [];
+  const order: (keyof CoinCounts)[] = ["dollar", "quarter", "dime", "nickel", "penny"];
+  for (const kind of order) {
+    const n = pile[kind] ?? 0;
+    for (let i = 0; i < n; i++) {
+      if (kind === "dollar") {
+        faces.push(
+          `<svg class="bill" viewBox="0 0 86 48" aria-hidden="true"><rect x="2" y="2" width="82" height="44" rx="8" fill="#c8f0d4" stroke="#217a45" stroke-width="3"/><text x="43" y="31" text-anchor="middle">$1</text></svg>`,
+        );
+        continue;
+      }
+      const look = COIN_LOOK[kind];
+      const mid = look.box / 2;
+      faces.push(
+        `<svg class="coin" viewBox="0 0 ${look.box} ${look.box}" aria-hidden="true"><circle cx="${mid}" cy="${mid}" r="${look.r}" fill="${look.fill}" stroke="${look.edge}" stroke-width="3"/><text x="${mid}" y="${mid + 5}" text-anchor="middle">${look.mark}</text></svg>`,
+      );
+    }
+  }
+  if (faces.length === 0) return "";
+  return `<div class="pile" role="img" aria-label="${escapeHtml(describeCoins(pile))}">${faces.join("")}</div>`;
+}
+
 function problemHtml(item: StaticItem): string {
-  const clock = item.clock ? clockSvg(item.clock.hours, item.clock.minutes) : "";
-  return `<li>${clock}<p>${escapeHtml(item.prompt)} <span class="blank"></span></p></li>`;
+  const art = item.clock ? clockSvg(item.clock.hours, item.clock.minutes) : item.pile ? pileHtml(item.pile) : "";
+  const wide = item.prompt.length > 28 ? ' class="wide"' : "";
+  const row = `<li${wide}>${art}<p>${escapeHtml(item.prompt)} <span class="blank"></span></p></li>`;
+  if (!item.heading) return row;
+  return `<li class="skill-head">${escapeHtml(item.heading)}</li>${row}`;
 }
 
 function answerHtml(item: StaticItem): string {
-  const text = item.clock ? item.answer : `${item.prompt} ${item.answer}`;
+  const text = item.clock || item.pile || item.changeFromDollar != null ? item.answer : `${item.prompt} ${item.answer}`;
   return `<li>${escapeHtml(text)}</li>`;
 }
 
@@ -343,7 +464,7 @@ function crawlableExtras(page: SeoPage, opts: { play?: boolean } = {}): string {
   return `${codes}
       <p class="note">${escapeHtml(page.ui.note)}</p>
       ${play}
-      <img class="shot" src="${page.shot}" width="480" height="720" alt="${escapeHtml(page.shotAlt)}" />
+      <img class="shot" src="${page.shot}" width="480" height="720" alt="${escapeHtml(page.shotAlt)}" onerror="this.remove()" />
       <nav class="links" aria-label="${escapeHtml(page.ui.related)}">${related}</nav>
       <nav class="langs" aria-label="${escapeHtml(page.ui.languages)}">${langs}</nav>
       <p class="play noprint"><a class="quiet" href="${page.worksheetsHref}">${escapeHtml(page.ui.allSheets)}</a> <a class="quiet" href="${page.privacyHref}">${escapeHtml(page.ui.privacy)}</a></p>`;
@@ -382,17 +503,42 @@ const PRACTICE_SLUGS = [
   "data",
 ] as const;
 
+const PRACTICE_LABELS: Record<(typeof PRACTICE_SLUGS)[number], string> = {
+  "times-tables": "Times tables",
+  "add-subtract": "Add and subtract",
+  "telling-time": "Telling time",
+  money: "Money",
+  "sight-words": "Sight words",
+  spelling: "Spelling",
+  counting: "Counting",
+  "place-value": "Place value",
+  shapes: "Shapes",
+  fractions: "Fractions",
+  measurement: "Measurement",
+  phonics: "Phonics",
+  "word-problems": "Word problems",
+  "missing-numbers": "Missing numbers",
+  data: "Data",
+};
+
 function sheetBody(page: SeoPage): string {
   const sheet = page.sheet;
   if (!page.sheet) throw new Error(page.path);
   const problems = sheet!.items.map(problemHtml).join("");
   const answers = sheet!.items.map(answerHtml).join("");
+  const problemClass = sheet!.items.some((item) => item.clock)
+    ? "problems has-clocks"
+    : sheet!.items.some((item) => item.pile)
+      ? "problems has-piles"
+      : sheet!.items.some((item) => item.heading)
+        ? "problems has-groups"
+        : "problems";
   return `<article>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lede">${escapeHtml(page.lede)}</p>
       ${sheetActions(page)}
       <p class="name">Name _______________________ &nbsp;&nbsp; Date ____________</p>
-      <ol class="problems">${problems}</ol>
+      <ol class="${problemClass}">${problems}</ol>
       <section class="key">
         <h2>${escapeHtml(page.ui.answerKey)}</h2>
         <ol>${answers}</ol>
@@ -414,7 +560,7 @@ export function worksheetIndexHtml(options?: AcademySeoOptions): string {
     (sheet) =>
       `<a class="card" href="${sheet.slug}/"><strong>${escapeHtml(sheet.h1)}</strong><small>${escapeHtml(sheet.description)}</small></a>`,
   ).join("");
-  const practice = PRACTICE_SLUGS.map((slug) => `<a href="${slug}/">${slug}</a>`).join(" · ");
+  const practice = PRACTICE_SLUGS.map((slug) => `<a href="${slug}/">${PRACTICE_LABELS[slug]}</a>`).join(" · ");
   return renderSeoPage(
     page,
     `<h1>${escapeHtml(page.h1)}</h1>
@@ -569,7 +715,7 @@ function worksheetIndexHtmlFor(page: SeoPage, options?: AcademySeoOptions): stri
     const description = localized?.description ?? sheet.description;
     return `<a class="card" href="${sheet.slug}/"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(description)}</small></a>`;
   }).join("");
-  const practice = PRACTICE_SLUGS.map((slug) => `<a href="${relativeHref(page.path, `worksheets/${slug}`)}">${slug}</a>`).join(" · ");
+  const practice = PRACTICE_SLUGS.map((slug) => `<a href="${relativeHref(page.path, `worksheets/${slug}`)}">${PRACTICE_LABELS[slug]}</a>`).join(" · ");
   return renderSeoPage(
     page,
     `<h1>${escapeHtml(page.h1)}</h1>

@@ -130,6 +130,8 @@ export interface SheetItem {
   prompt: string;
   answer: string;
   clock?: { hours: number; minutes: number };
+  /** Money rows draw the coins or bills above the blank. */
+  pile?: CoinPile;
   /** Cube Builder rows draw the box above the blank. */
   cubes?: CubeBoard;
   /** Dotted handwriting model. Sentence rows leave this off so the answer stays in the key. */
