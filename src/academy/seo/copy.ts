@@ -48,6 +48,8 @@ export function say(row: Phrase, lang: SeoLang): string {
 
 export interface UiCopy {
   play: string;
+  playIt: string;
+  printThis: string;
   note: string;
   related: string;
   worksheets: string;
@@ -63,6 +65,8 @@ export interface UiCopy {
 const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades: string) => string; shot: (name: string) => string }> = {
   en: {
     play: "Play free",
+    playIt: "Play it",
+    printThis: "Print this",
     note: "Free, no ads, no accounts, 7 languages.",
     related: "Related",
     worksheets: "Worksheets",
@@ -76,6 +80,8 @@ const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades:
   },
   es: {
     play: "Jugar gratis",
+    playIt: "Jugar",
+    printThis: "Imprimir esto",
     note: "Gratis, sin anuncios, sin cuentas, 7 idiomas.",
     related: "Relacionado",
     worksheets: "Fichas",
@@ -89,6 +95,8 @@ const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades:
   },
   "pt-BR": {
     play: "Jogar grátis",
+    playIt: "Jogar",
+    printThis: "Imprimir isto",
     note: "Grátis, sem anúncios, sem contas, 7 idiomas.",
     related: "Relacionados",
     worksheets: "Folhas",
@@ -102,6 +110,8 @@ const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades:
   },
   fr: {
     play: "Jouer gratuitement",
+    playIt: "Jouer",
+    printThis: "Imprimer",
     note: "Gratuit, sans pub, sans compte, 7 langues.",
     related: "Dans le même genre",
     worksheets: "Fiches",
@@ -115,6 +125,8 @@ const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades:
   },
   "zh-Hans": {
     play: "免费玩",
+    playIt: "去玩",
+    printThis: "打印",
     note: "免费，无广告，不用注册，7种语言。",
     related: "相关内容",
     worksheets: "练习纸",
@@ -128,6 +140,8 @@ const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades:
   },
   hi: {
     play: "मुफ़्त खेलें",
+    playIt: "खेलो",
+    printThis: "इसे छापो",
     note: "मुफ़्त, कोई विज्ञापन नहीं, कोई खाता नहीं, 7 भाषाएँ।",
     related: "और देखें",
     worksheets: "वर्कशीट",
@@ -141,6 +155,8 @@ const UI: Record<SeoLang, Omit<UiCopy, "madeFor" | "shot"> & { madeFor: (grades:
   },
   ar: {
     play: "العب مجانًا",
+    playIt: "العب",
+    printThis: "اطبع هذا",
     note: "مجاني، بلا إعلانات، بلا حسابات، ٧ لغات.",
     related: "صفحات قريبة",
     worksheets: "أوراق عمل",
@@ -158,6 +174,8 @@ export function uiCopy(lang: SeoLang, grades: string, shotName: string): UiCopy 
   const row = UI[lang];
   return {
     play: row.play,
+    playIt: row.playIt,
+    printThis: row.printThis,
     note: row.note,
     related: row.related,
     worksheets: row.worksheets,

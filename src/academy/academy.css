@@ -750,6 +750,16 @@ button.ac-card { font: inherit; text-align: start; cursor: pointer; color: inher
 .ac-sheet-page { padding: 16px; }
 .ac-sheet-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .ac-sheet-bar a { color: var(--ac-teal); font-weight: 800; text-decoration: none; }
+.ac-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.ac-sheet-actions .ac-go {
+  flex: 1 1 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  text-decoration: none;
+  color: white;
+}
 .ac-sheet-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
 .ac-sheet-controls label { display: grid; gap: 4px; font-size: 13px; }
 .ac-sheet-bar button, .ac-sheet-bar .ac-go {
@@ -1095,6 +1105,24 @@ html[lang="hi"] .ac-lang-list .ac-grade {
   border-radius: var(--ac-radius-pill);
   font-size: 22px;
   box-shadow: var(--ac-elev-press);
+}
+@media (max-height: 720px) {
+  .ac-lang-welcome { padding-bottom: 8px; }
+  .ac-lang-welcome h1 { font-size: 28px; margin: 8px 0 10px; }
+  .ac-lang-welcome .ac-lang-list { gap: 6px; margin-bottom: 10px; }
+  .ac-lang-welcome .ac-lang-list .ac-grade { min-height: 48px; padding: 8px 14px; font-size: 20px; }
+  .ac-lang-welcome .ac-go {
+    position: sticky;
+    bottom: 8px;
+    z-index: 5;
+    width: 100%;
+    box-shadow: 0 4px 0 var(--ac-elev-action, #b01058), 0 0 0 8px #fff1f7;
+  }
+}
+@media (max-height: 640px) {
+  .ac-lang-welcome h1 { font-size: 24px; margin: 4px 0 8px; }
+  .ac-lang-welcome .ac-lang-list { gap: 4px; margin-bottom: 8px; }
+  .ac-lang-welcome .ac-lang-list .ac-grade { min-height: 44px; padding: 6px 12px; font-size: 18px; }
 }
 .ac-lang-dialog .ac-lang-list {
   width: 100%;
@@ -4534,6 +4562,32 @@ button.ac-go.ac-continue { box-sizing: border-box; min-width: 0; max-width: 100%
 .ac-g6-div-row { display: grid; gap: 4px; justify-items: center; width: 100%; }
 .ac-g6-and { font-weight: 700; opacity: 0.7; }
 html[lang="ar"] .ac-g6-expr, html[lang="ar"] .ac-g6-when { direction: ltr; }
+/* Fair Shares: keep every answer tile above the sticky "Card n of 6" footer on short phones. */
+@media (max-height: 720px) {
+  .ac-shell:not(.is-boss) .ac-share-play > .ac-quiet {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 15px;
+  }
+  .ac-shell:not(.is-boss) .ac-share-play .ac-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+  .ac-shell:not(.is-boss) .ac-share-play .ac-choice {
+    min-height: 52px;
+    font-size: 28px;
+    padding: 4px 6px;
+  }
+  .ac-shell:not(.is-boss) .ac-share-play:has(.ac-choices) .ac-plate {
+    max-width: 72px;
+  }
+}
+
 /* Keep the question count on screen, even when a hint banner adds height. */
 .ac-round-foot {
   position: sticky;

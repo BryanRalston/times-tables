@@ -135,19 +135,36 @@ ol.problems li { margin: 14px 0; break-inside: avoid; }
 .key { margin-top: 28px; }
 .key ol { columns: 2; }
 .play { margin-top: 22px; }
-.play a, .links a {
+.play a, .play button, .links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
   margin: 6px 10px 0 0;
   background: #e21870;
   color: white;
   text-decoration: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   border-radius: 999px;
   padding: 12px 18px;
   box-shadow: 0 4px 0 #b01058;
 }
-.play a.quiet, .links a.quiet { background: white; color: #0b7a6f; box-shadow: 0 4px 0 #f3d4e4; }
+.play a.quiet, .play button.quiet, .links a.quiet { background: white; color: #0b7a6f; box-shadow: 0 4px 0 #f3d4e4; }
+.play-hero { margin: 16px 0 20px; }
+.play-hero a {
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  font-size: 24px;
+  padding: 16px 22px;
+}
+.cta-pair { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 8px; }
+.cta-pair a, .cta-pair button { flex: 1 1 140px; margin: 0; min-height: 56px; }
+@media (min-width: 700px) {
+  .play-hero a { width: auto; min-width: 280px; }
+}
 .cards { display: grid; gap: 12px; }
 .cards a.card {
   display: block;
@@ -302,7 +319,16 @@ ${jsonLd}</head>
   return opts.visitorCounter ? withVisitorCounter(html) : html;
 }
 
-function crawlableExtras(page: SeoPage): string {
+function playBanner(page: SeoPage, className: string): string {
+  return `<p class="${className}"><a href="${page.playHref}">${escapeHtml(page.ui.play)}</a></p>`;
+}
+
+function sheetActions(page: SeoPage): string {
+  return `<p class="play cta-pair noprint"><button type="button" onclick="window.print()">${escapeHtml(page.ui.printThis)}</button> <a href="${page.playHref}">${escapeHtml(page.ui.playIt)}</a></p>`;
+}
+
+function crawlableExtras(page: SeoPage, opts: { play?: boolean } = {}): string {
+  const showPlay = opts.play !== false;
   const codes = page.codes.length
     ? `<p class="standards">${escapeHtml(page.ui.standards)}: ${escapeHtml(page.codes.join(", "))}</p>`
     : "";
@@ -313,9 +339,10 @@ function crawlableExtras(page: SeoPage): string {
     .filter((row) => row.hreflang !== "x-default")
     .map((row) => `<a href="${relativeHref(page.path, row.path)}" hreflang="${row.hreflang}" lang="${row.hreflang}">${row.hreflang}</a>`)
     .join(" ");
+  const play = showPlay ? playBanner(page, "play noprint") : "";
   return `${codes}
       <p class="note">${escapeHtml(page.ui.note)}</p>
-      <p class="play noprint"><a href="${page.playHref}">${escapeHtml(page.ui.play)}</a></p>
+      ${play}
       <img class="shot" src="${page.shot}" width="480" height="720" alt="${escapeHtml(page.shotAlt)}" />
       <nav class="links" aria-label="${escapeHtml(page.ui.related)}">${related}</nav>
       <nav class="langs" aria-label="${escapeHtml(page.ui.languages)}">${langs}</nav>
@@ -363,6 +390,7 @@ function sheetBody(page: SeoPage): string {
   return `<article>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lede">${escapeHtml(page.lede)}</p>
+      ${sheetActions(page)}
       <p class="name">Name _______________________ &nbsp;&nbsp; Date ____________</p>
       <ol class="problems">${problems}</ol>
       <section class="key">
@@ -402,7 +430,8 @@ function landingBody(page: SeoPage): string {
   return `<article>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lede">${escapeHtml(page.lede)}</p>
-      ${crawlableExtras(page)}
+      ${playBanner(page, "play play-hero noprint")}
+      ${crawlableExtras(page, { play: false })}
     </article>`;
 }
 

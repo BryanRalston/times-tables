@@ -9,7 +9,6 @@ import {
   ageRange,
   GAME_COPY,
   gradePhrase,
-  joinCodes,
   pageH1,
   pageTitle,
   type Phrase,
@@ -162,11 +161,10 @@ function skillBlurb(lang: SeoLang, skill: string, game: string): string {
   }
 }
 
-function ledeFor(lang: SeoLang, blurb: string, grades: string, codes: readonly string[]): string {
+function ledeFor(lang: SeoLang, blurb: string, grades: string, _codes: readonly string[]): string {
   const made = uiCopy(lang, grades, "").madeFor;
-  const standards = uiCopy(lang, grades, "").standards;
-  const line = codes.length > 0 ? `${standards} ${joinCodes(lang, codes)}.` : "";
-  return `${blurb} ${made} ${line}`.replace(/\s+/g, " ").trim();
+  // Keep Common Core codes in the standards line under the Play button, not in this lede.
+  return `${blurb} ${made}`.replace(/\s+/g, " ").trim();
 }
 
 function topics(): Topic[] {
