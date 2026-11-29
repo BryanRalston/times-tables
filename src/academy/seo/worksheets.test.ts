@@ -113,6 +113,14 @@ function expectItem(item: StaticItem) {
     expect(item.answer).toBe(String(Number(times[1]) * Number(times[2])));
     return;
   }
+  const factor = item.prompt.match(/^Which is a factor of (\d+): ([0-9, or]+)\?$/);
+  if (factor) {
+    const n = Number(factor[1]);
+    const choices = factor[2]!.split(/, |, or | or /).map((part) => part.trim()).filter(Boolean);
+    expect(choices).toContain(item.answer);
+    expect(n % Number(item.answer)).toBe(0);
+    return;
+  }
   const add = item.prompt.match(/^(\d+) \+ (\d+) =$/);
   if (add) {
     expect(item.answer).toBe(String(Number(add[1]) + Number(add[2])));
@@ -517,9 +525,9 @@ function expectFresh(item: StaticItem) {
 }
 
 describe("printable worksheets", () => {
-  it("publishes 15 to 49 static sheets search engines can read", () => {
+  it("publishes 15 to 55 static sheets search engines can read", () => {
     expect(WORKSHEETS.length).toBeGreaterThanOrEqual(15);
-    expect(WORKSHEETS.length).toBeLessThanOrEqual(49);
+    expect(WORKSHEETS.length).toBeLessThanOrEqual(55);
     const slugs = WORKSHEETS.map((sheet) => sheet.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(slugs).toEqual(expect.arrayContaining(["telling-time-quarter-hour", "counting-coins", "multiplication-7s"]));
@@ -585,6 +593,17 @@ describe("printable worksheets", () => {
     expect(files.find((file) => file.path === "ar/privacy/index.html")?.body).toContain('dir="rtl"');
     expect(files.find((file) => file.path === "zh-hans/privacy/index.html")?.body).toContain("GoatCounter");
     expect(files.some((file) => file.path === "worksheets/counting-coins/index.html")).toBe(true);
+    expect(files.some((file) => file.path === "worksheets/multiplication-facts/index.html")).toBe(true);
+    expect(files.some((file) => file.path === "worksheets/coins-and-bills/index.html")).toBe(true);
+    expect(files.some((file) => file.path === "worksheets/clock-faces/index.html")).toBe(true);
+    expect(files.find((file) => file.path === "worksheets/index.html")?.body).toContain("multiplication-facts/");
+    expect(files.find((file) => file.path === "worksheets/index.html")?.body).toContain("coins-and-bills/");
+    expect(files.find((file) => file.path === "worksheets/index.html")?.body).toContain("clock-faces/");
+    expect(xml).toContain("<loc>https://squisheeacademy.com/worksheets/multiplication-facts/</loc>");
+    expect(xml).toContain("<loc>https://squisheeacademy.com/worksheets/coins-and-bills/</loc>");
+    expect(xml).toContain("<loc>https://squisheeacademy.com/worksheets/clock-faces/</loc>");
+    expect(xml).toContain("<loc>https://squisheeacademy.com/es/worksheets/multiplication-facts/</loc>");
+
   });
 
   it("puts absolute share cards on the home page, worksheets, and privacy", () => {

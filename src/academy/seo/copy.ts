@@ -1140,6 +1140,9 @@ function rest(es: string, pt: string, fr: string, zh: string, hi: string, ar: st
 }
 
 const SHEET_H1: Record<string, Phrase> = {
+  "Multiplication facts by table": rest("hechos de multiplicar por tabla", "tabuada por tabela", "tables de multiplication", "按乘法表的乘法", "पहाड़े के हिसाब से गुणा", "حقائق الضرب حسب الجدول"),
+  "Coins and bills": rest("monedas y billetes", "moedas e notas", "pièces et billets", "硬币和纸币", "सिक्के और नोट", "عملات وأوراق نقدية"),
+  "Clock faces": rest("esferas de reloj", "mostradores de relógio", "cadrans d'horloge", "钟面", "घड़ी के चेहरे", "وجوه الساعات"),
   "Mixed multiplication facts": rest("operaciones mixtas de multiplicar", "fatos mistos de multiplicação", "multiplications mélangées", "混合乘法", "मिश्रित गुणा", "حقائق ضرب مختلطة"),
   "Addition within 10": rest("sumas hasta el 10", "adição até 10", "additions jusqu'à 10", "10以内的加法", "10 के अंदर जोड़", "الجمع ضمن 10"),
   "Addition within 20": rest("sumas hasta el 20", "adição até 20", "additions jusqu'à 20", "20以内的加法", "20 के अंदर जोड़", "الجمع ضمن 20"),

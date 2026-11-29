@@ -13,6 +13,8 @@ export interface CoinCounts {
 export interface StaticItem {
   prompt: string;
   answer: string;
+  /** Optional mid-page skill label, e.g. "The 2s" on a mixed times sheet. */
+  heading?: string;
   clock?: { hours: number; minutes: number };
   pile?: CoinCounts;
   /** Price in cents when the child pays with $1. */
@@ -153,7 +155,100 @@ const MIXED_PRODUCTS: Array<[number, number]> = [
 ];
 
 export const WORKSHEETS: readonly StaticSheet[] = [
+  {
+    slug: "multiplication-facts",
+    title: "Free Multiplication Facts by Table Worksheet (Grades 2–4) | Squishee Academy",
+    description: "Print a free times tables worksheet for grades 2–4. Multiplication facts by table, a few factor questions, and an answer key. No signup.",
+    h1: "Multiplication facts by table",
+    game: "times",
+    levels: ["twos", "mix", "toTen", "factors"],
+    items: [
+      { heading: "The 2s", prompt: "2 × 3 =", answer: "6" },
+      { prompt: "2 × 4 =", answer: "8" },
+      { prompt: "2 × 6 =", answer: "12" },
+      { prompt: "2 × 7 =", answer: "14" },
+      { prompt: "2 × 8 =", answer: "16" },
+      { prompt: "2 × 9 =", answer: "18" },
+      { heading: "The 5s and 10s", prompt: "5 × 3 =", answer: "15" },
+      { prompt: "5 × 6 =", answer: "30" },
+      { prompt: "5 × 8 =", answer: "40" },
+      { prompt: "10 × 4 =", answer: "40" },
+      { prompt: "10 × 7 =", answer: "70" },
+      { prompt: "10 × 9 =", answer: "90" },
+      { heading: "The 3s", prompt: "3 × 3 =", answer: "9" },
+      { prompt: "3 × 4 =", answer: "12" },
+      { prompt: "3 × 6 =", answer: "18" },
+      { prompt: "3 × 7 =", answer: "21" },
+      { prompt: "3 × 8 =", answer: "24" },
+      { prompt: "3 × 9 =", answer: "27" },
+      { heading: "The 4s", prompt: "4 × 4 =", answer: "16" },
+      { prompt: "4 × 5 =", answer: "20" },
+      { prompt: "4 × 6 =", answer: "24" },
+      { prompt: "4 × 7 =", answer: "28" },
+      { prompt: "4 × 8 =", answer: "32" },
+      { prompt: "4 × 9 =", answer: "36" },
+      { heading: "The 6s and 7s", prompt: "6 × 6 =", answer: "36" },
+      { prompt: "6 × 7 =", answer: "42" },
+      { prompt: "6 × 8 =", answer: "48" },
+      { prompt: "7 × 7 =", answer: "49" },
+      { prompt: "7 × 8 =", answer: "56" },
+      { prompt: "7 × 9 =", answer: "63" },
+      { heading: "The 8s and 9s", prompt: "8 × 5 =", answer: "40" },
+      { prompt: "8 × 7 =", answer: "56" },
+      { prompt: "8 × 8 =", answer: "64" },
+      { prompt: "8 × 9 =", answer: "72" },
+      { prompt: "9 × 6 =", answer: "54" },
+      { prompt: "9 × 9 =", answer: "81" },
+      { heading: "Factors", prompt: "Which is a factor of 24: 5, 6, 7, or 9?", answer: "6" },
+      { prompt: "Which is a factor of 18: 4, 5, 6, or 8?", answer: "6" },
+    ],
+  },
+  moneySheet(
+    {
+      slug: "coins-and-bills",
+      title: "Free Coins and Bills Worksheet (Grades 1–2) | Squishee Academy",
+      description: "Print a free money worksheet for grades 1–2. Count coins and bills, make change from a dollar, and check the answer key. No signup.",
+      h1: "Coins and bills",
+      levels: ["count", "change", "dollars"],
+    },
+    [
+      countItem({ penny: 6 }),
+      countItem({ nickel: 2, penny: 3 }),
+      countItem({ dime: 1, nickel: 1, penny: 2 }),
+      countItem({ quarter: 1, dime: 1, penny: 4 }),
+      countItem({ quarter: 2, nickel: 1 }),
+      countItem({ dollar: 1 }),
+      countItem({ dollar: 1, quarter: 1, dime: 1 }),
+      countItem({ dollar: 2, nickel: 1, penny: 3 }),
+      changeItem(35),
+      changeItem(70),
+    ],
+  ),
+  timeSheet(
+    {
+      slug: "clock-faces",
+      title: "Free Clock Faces Worksheet (Grades 1–2) | Squishee Academy",
+      description: "Print a free telling-time worksheet for grades 1–2. Analog clock faces to the half hour, quarter hour, and five minutes, with an answer key. No signup.",
+      h1: "Clock faces",
+      levels: ["half", "quarter", "fives"],
+    },
+    [
+      [2, 30],
+      [6, 0],
+      [4, 15],
+      [9, 45],
+      [11, 30],
+      [1, 5],
+      [7, 20],
+      [3, 40],
+      [8, 10],
+      [12, 55],
+      [5, 15],
+      [10, 35],
+    ],
+  ),
   timesSheet(2),
+
   timesSheet(3),
   timesSheet(4),
   timesSheet(5),
